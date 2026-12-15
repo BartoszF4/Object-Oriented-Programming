@@ -48,12 +48,19 @@ This module implements a two-dimensional `Matrix` class backed by reference coun
 - **Custom Exception Hierarchy (`MatrixExceptions.h`)**: Defines a base `MatrixException` deriving from `std::runtime_error` with dedicated subclasses (`InvalidDimensionsException`, `IndexOutOfRangeException`, `SizeMismatchException`, `MultiplicationMismatchException`, and `ReadFailureException`).
 - **Comprehensive Unit Testing (`TestMatrix.cpp`)**: Verifies reference count increments/releases, copy-on-write isolation, self-operations (`m += m`, `m -= m`, `m *= m`), rectangular matrix multiplication, file stream reading, and every custom exception path.
 
+### 📁 [Lab 07 - Template Map & Associative Container](./Lab-07-Template-Map)
+This module introduces C++ class templates by implementing a header-only generic associative container `Map<Key, Value>` from scratch without relying on STL containers.
+- **Generic Singly-Linked List Storage (`Map.h`)**: Stores key-value pairs in dynamically allocated `Node` structures. Implements deep-copy semantics via a copy constructor, destructor, and exception-safe copy assignment operator using the copy-and-swap idiom.
+- **Duplicate Prevention & Pointer Lookup**: `add(key, value)` returns `false` and preserves the existing record when a duplicate key is inserted, while `find(key)` returns a mutable pointer (`Value*`) to the stored entry or `nullptr` if the key does not exist.
+- **Domain Models (`Employee`, `Book`)**: Demonstrates container reusability across two distinct domains: an employee registry keyed by numeric ID (`Map<unsigned int, Employee>`) and a library catalog keyed by book title (`Map<std::string, Book>`) featuring a scoped `Book::Status` enum (`onBookshelf` / `borrowed`).
+- **Testing & Edge Cases (`TestMap.cpp`)**: Verifies copy construction, assignment, in-place entry updates via `find()`, duplicate key rejection, missing key queries on empty and populated containers, and library book status transitions.
+
 ---
 
 ## Compilation & Execution
-You can compile the Lab projects using standard GNU compilers with strict warning flags. For example, to compile Lab 06:
+You can compile the Lab projects using standard GNU compilers with strict warning flags. For example, to compile Lab 07:
 
 ```bash
-g++ -g -Wall -pedantic Matrix.cpp TestMatrix.cpp -o matrix_test
-./matrix_test
+g++ -g -Wall -pedantic Book.cpp Employee.cpp TestMap.cpp -o map_test
+./map_test
 ```
